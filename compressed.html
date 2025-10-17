@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang=en>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content="width=device-width, initial-scale=1.0">
+<title>Bihar Fisheries Analytics Dashboard - Complete Analysis</title>
+<script src=https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js></script>
+<script src=https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel=stylesheet>
+<link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:linear-gradient(135deg,#0f172a 0,#1e293b 50%,#334155 100%);color:#1e293b;line-height:1.6;overflow-x:hidden}.dashboard-wrapper{min-height:100vh;padding:0}.top-nav{background:rgba(15,23,42,0.95);backdrop-filter:blur(10px);padding:1.5rem 2rem;box-shadow:0 4px 30px rgba(0,0,0,0.3);position:sticky;top:0;z-index:1000;border-bottom:2px solid #3b82f6}.nav-content{max-width:1600px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}.logo-section{display:flex;align-items:center;gap:1rem}.logo-icon{width:50px;height:50px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 15px rgba(59,130,246,0.4)}.logo-text h1{font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:0}.logo-text p{font-size:.75rem;color:#94a3b8;margin:0;letter-spacing:1px}.nav-stats{display:flex;gap:2rem;align-items:center}.nav-stat{text-align:center}.nav-stat-value{font-size:1.5rem;font-weight:700;color:#3b82f6}.nav-stat-label{font-size:.7rem;color:#94a3b8;text-transform:uppercase;letter-spacing:1px}.explanation-section{background:white;max-width:1600px;margin:2rem auto;margin-left:2rem;margin-right:2rem;padding:3rem;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,0.1)}.explanation-section h2{font-size:2rem;font-weight:800;color:#1e293b;margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem}.explanation-section h2 i{color:#3b82f6}.explanation-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:2rem;margin-top:2rem}.explanation-card{background:linear-gradient(135deg,#f8fafc,#e2e8f0);padding:2rem;border-radius:15px;border-left:4px solid}.explanation-card.blue{border-left-color:#3b82f6}.explanation-card.green{border-left-color:#10b981}.explanation-card.purple{border-left-color:#8b5cf6}.explanation-card.orange{border-left-color:#f59e0b}.explanation-card h3{font-size:1.3rem;font-weight:700;color:#1e293b;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}.explanation-card p{font-size:1rem;color:#475569;line-height:1.8;margin-bottom:.75rem}.explanation-card ul{margin-top:1rem;padding-left:1.5rem}.explanation-card li{font-size:.95rem;color:#64748b;margin-bottom:.5rem;line-height:1.6}.highlight-box{background:rgba(59,130,246,0.1);border-left:3px solid #3b82f6;padding:1.5rem;margin-top:2rem;border-radius:10px}.highlight-box h3{color:#1e293b;font-size:1.2rem;margin-bottom:1rem}.highlight-box p{color:#475569;font-size:1rem;line-height:1.8}.filter-section{background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);padding:2rem;margin:2rem;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,0.1);max-width:1600px;margin-left:auto;margin-right:auto}.filter-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}.filter-header h2{font-size:1.3rem;font-weight:700;color:#1e293b;display:flex;align-items:center;gap:.5rem}.filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}.filter-group{position:relative}.filter-group label{display:block;font-size:.85rem;font-weight:600;color:#475569;margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px}.filter-group select{width:100%;padding:.85rem 1rem;border:2px solid #e2e8f0;border-radius:12px;font-size:.95rem;font-family:'Inter',sans-serif;transition:all .3s ease;background:white;color:#1e293b}.filter-group select:focus{outline:0;border-color:#3b82f6;box-shadow:0 0 0 4px rgba(59,130,246,0.1)}.filter-actions{display:flex;gap:1rem;margin-top:1.5rem}.btn{padding:.85rem 2rem;border:0;border-radius:12px;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .3s ease;display:inline-flex;align-items:center;gap:.5rem;font-family:'Inter',sans-serif}.btn-primary{background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:white;box-shadow:0 4px 15px rgba(59,130,246,0.3)}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(59,130,246,0.4)}.btn-secondary{background:#e2e8f0;color:#475569}.btn-secondary:hover{background:#cbd5e1}.stats-container{max-width:1600px;margin:2rem auto;padding:0 2rem}.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-bottom:2rem}.stat-card{background:white;padding:2rem;border-radius:20px;box-shadow:0 4px 20px rgba(0,0,0,0.08);position:relative;overflow:hidden;transition:all .3s ease}.stat-card:hover{transform:translateY(-5px);box-shadow:0 8px 30px rgba(0,0,0,0.12)}.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--card-color-1),var(--card-color-2))}.stat-card.blue{--card-color-1:#3b82f6;--card-color-2:#2563eb}.stat-card.purple{--card-color-1:#8b5cf6;--card-color-2:#7c3aed}.stat-card.green{--card-color-1:#10b981;--card-color-2:#059669}.stat-card.orange{--card-color-1:#f59e0b;--card-color-2:#d97706}.stat-card.pink{--card-color-1:#ec4899;--card-color-2:#db2777}.stat-card.teal{--card-color-1:#14b8a6;--card-color-2:#0d9488}.stat-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}.stat-icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;background:linear-gradient(135deg,var(--card-color-1),var(--card-color-2));color:white;box-shadow:0 4px 15px rgba(0,0,0,0.1)}.stat-title{font-size:.85rem;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.5px}.stat-value{font-size:2.5rem;font-weight:800;color:#1e293b;margin:.5rem 0;line-height:1}.stat-subtitle{font-size:.9rem;color:#94a3b8;display:flex;align-items:center;gap:.5rem}.stat-trend{display:inline-flex;align-items:center;gap:.25rem;padding:.25rem .75rem;border-radius:20px;font-size:.75rem;font-weight:600;background:#dcfce7;color:#16a34a}.charts-section{max-width:1600px;margin:0 auto;padding:0 2rem 2rem}.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}.section-title{font-size:1.5rem;font-weight:700;color:white;display:flex;align-items:center;gap:.75rem}.section-title i{color:#3b82f6}.charts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(500px,1fr));gap:2rem;margin-bottom:2rem}.chart-card{background:white;padding:2rem;border-radius:20px;box-shadow:0 4px 20px rgba(0,0,0,0.08);transition:all .3s ease}.chart-card:hover{box-shadow:0 8px 30px rgba(0,0,0,0.12)}.chart-header{margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:2px solid #f1f5f9;display:flex;justify-content:space-between;align-items:flex-start}.chart-title-section{flex:1}.chart-title{font-size:1.1rem;font-weight:700;color:#1e293b;margin-bottom:.25rem}.chart-subtitle{font-size:.85rem;color:#94a3b8}.chart-type-switcher{display:flex;gap:.5rem;background:#f1f5f9;padding:.5rem;border-radius:8px}.chart-type-btn{padding:.5rem .75rem;border:0;background:transparent;color:#64748b;cursor:pointer;border-radius:6px;font-size:.85rem;font-weight:600;transition:all .2s ease;display:flex;align-items:center;gap:.25rem}.chart-type-btn:hover{background:white;color:#3b82f6}.chart-type-btn.active{background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:white;box-shadow:0 2px 8px rgba(59,130,246,0.3)}.chart-wrapper{position:relative;height:350px}.chart-wrapper.large{height:450px}.table-card{background:white;border-radius:20px;box-shadow:0 4px 20px rgba(0,0,0,0.08);overflow:hidden;margin-bottom:2rem}.table-header{padding:1.5rem 2rem;background:linear-gradient(135deg,#1e293b,#334155);color:white}.table-header h3{font-size:1.2rem;font-weight:700;margin-bottom:.25rem}.table-header p{font-size:.85rem;color:#cbd5e1}.table-wrapper{overflow-x:auto}table{width:100%;border-collapse:collapse}thead{background:#f8fafc}th{padding:1rem 1.5rem;text-align:left;font-size:.8rem;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #e2e8f0}td{padding:1rem 1.5rem;border-bottom:1px solid #f1f5f9;font-size:.95rem;color:#334155}tbody tr{transition:all .2s ease}tbody tr:hover{background:#f8fafc}.rank-badge{display:inline-flex;align-items:center;justify-content:center;width:35px;height:35px;border-radius:10px;font-weight:700;font-size:.9rem;color:white}.rank-1{background:linear-gradient(135deg,#fbbf24,#f59e0b);box-shadow:0 4px 10px rgba(245,158,11,0.3)}.rank-2{background:linear-gradient(135deg,#94a3b8,#64748b);box-shadow:0 4px 10px rgba(100,116,139,0.3)}.rank-3{background:linear-gradient(135deg,#cd7f32,#a0522d);box-shadow:0 4px 10px rgba(205,127,50,0.3)}.rank-other{background:linear-gradient(135deg,#3b82f6,#2563eb)}.progress-bar-container{width:100%;height:8px;background:#e2e8f0;border-radius:10px;overflow:hidden}.progress-bar-fill{height:100%;background:linear-gradient(90deg,#3b82f6,#8b5cf6);border-radius:10px;transition:width 1s ease}.insights-section{max-width:1600px;margin:2rem auto;padding:0 2rem}.insights-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:1.5rem}.insight-card{background:linear-gradient(135deg,#3b82f6,#8b5cf6);padding:2rem;border-radius:20px;color:white;box-shadow:0 10px 30px rgba(59,130,246,0.3)}.insight-card h3{font-size:1.2rem;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}.insight-card ul{list-style:none;padding:0}.insight-card li{padding:.75rem 0;padding-left:1.5rem;position:relative;font-size:.95rem;line-height:1.5}.insight-card li::before{content:'✓';position:absolute;left:0;font-weight:700;font-size:1.1rem}.loading-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,0.95);display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .3s ease}.loading-overlay.hidden{opacity:0;pointer-events:none}.loading-content{text-align:center;color:white}.spinner{width:60px;height:60px;border:4px solid rgba(59,130,246,0.3);border-top-color:#3b82f6;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 1rem}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:1200px){.charts-grid{grid-template-columns:1fr}}@media(max-width:768px){.nav-stats{display:none}.filter-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:1fr}.charts-grid{grid-template-columns:1fr}.insights-grid{grid-template-columns:1fr}.explanation-grid{grid-template-columns:1fr}}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#1e293b}::-webkit-scrollbar-thumb{background:#3b82f6;border-radius:5px}::-webkit-scrollbar-thumb:hover{background:#2563eb}</style>
+</head>
+<body>
+<div class=loading-overlay id=loadingOverlay>
+<div class=loading-content>
+<div class=spinner></div>
+<h2>Loading Dashboard...</h2>
+<p>Analyzing 18,060 fisheries records</p>
+</div>
+</div>
+<div class=dashboard-wrapper>
+<nav class=top-nav>
+<div class=nav-content>
+<div class=logo-section>
+<div class=logo-icon>
+<i class="fas fa-fish"></i>
+</div>
+<div class=logo-text>
+<h1>Bihar Fisheries Analytics</h1>
+<p>Complete Data Analysis & Insights Dashboard</p>
+</div>
+</div>
+<div class=nav-stats>
+<div class=nav-stat>
+<div class=nav-stat-value id=navTotalRecords>18,060</div>
+<div class=nav-stat-label>Water Bodies</div>
+</div>
+<div class=nav-stat>
+<div class=nav-stat-value>38</div>
+<div class=nav-stat-label>Districts</div>
+</div>
+<div class=nav-stat>
+<div class=nav-stat-value>9</div>
+<div class=nav-stat-label>Zones</div>
+</div>
+</div>
+</div>
+</nav>
+<div class=explanation-section>
+<h2><i class="fas fa-info-circle"></i> What This Dashboard Shows - Complete Understanding</h2>
+<div class=explanation-grid>
+<div class="explanation-card blue">
+<h3><i class="fas fa-database"></i> Overview of the Data</h3>
+<p><strong>This dashboard analyzes comprehensive data of water bodies (fisheries/ponds) across entire Bihar state.</strong></p>
+<p>The data includes:</p>
+<ul>
+<li><strong>18,060 water bodies</strong> documented across Bihar</li>
+<li>Coverage of <strong>all 38 districts</strong> of the state</li>
+<li>Distribution across <strong>9 administrative zones</strong></li>
+<li><strong>428 blocks</strong> with detailed fisheries information</li>
+<li>Total area coverage of <strong>645,275 acres</strong></li>
+<li>Financial data worth <strong>₹5.35 Crores</strong></li>
+</ul>
+</div>
+<div class="explanation-card green">
+<h3><i class="fas fa-chart-pie"></i> Key Data Points Explained</h3>
+<p><strong>The dashboard visualizes multiple critical data dimensions:</strong></p>
+<ul>
+<li><strong>Ownership Analysis:</strong> Shows how many water bodies are government-owned (40.3%) vs private-owned (59.7%)</li>
+<li><strong>Geographic Distribution:</strong> Which zones, districts, and blocks have most water bodies</li>
+<li><strong>Productivity Levels:</strong> Classification of water bodies into High, Medium, and Low productivity categories</li>
+<li><strong>Financial Overview:</strong> Security deposits, installments, and total recovery amounts</li>
+<li><strong>Area Analysis:</strong> Total land area vs actual water area coverage</li>
+</ul>
+</div>
+<div class="explanation-card purple">
+<h3><i class="fas fa-trophy"></i> Performance Rankings</h3>
+<p><strong>The dashboard identifies top performers and concentrations:</strong></p>
+<ul>
+<li><strong>Top Districts:</strong> Madhubani leads with 4,415 water bodies (24.4% of state total)</li>
+<li><strong>Top Blocks:</strong> All top 10 blocks are in Madhubani district, showing concentrated development</li>
+<li><strong>Zone-wise Distribution:</strong> Shows which zones (Darbhanga, Tirhut, Saran, etc.) have highest counts</li>
+<li><strong>Percentage Analysis:</strong> Visual progress bars show relative performance of each region</li>
+<li><strong>Ranking Badges:</strong> Gold, Silver, Bronze badges highlight top 3 performers</li>
+</ul>
+</div>
+<div class="explanation-card orange">
+<h3><i class="fas fa-filter"></i> Interactive Filtering</h3>
+<p><strong>You can filter data by multiple criteria to get detailed insights:</strong></p>
+<ul>
+<li><strong>By Zone:</strong> View data for specific zones like Darbhanga, Patna, Saran, etc.</li>
+<li><strong>By District:</strong> Focus on specific districts among 38 districts</li>
+<li><strong>By Block:</strong> Drill down to block-level details</li>
+<li><strong>By Ownership:</strong> Filter government vs private water bodies</li>
+<li><strong>By Productivity:</strong> See only High, Medium, or Low productivity water bodies</li>
+<li><strong>Export Feature:</strong> Download filtered data for further analysis</li>
+</ul>
+</div>
+</div>
+<div class=highlight-box>
+<h3><i class="fas fa-lightbulb"></i> How to Read This Dashboard</h3>
+<p><strong>Understanding the Visualizations:</strong></p>
+<p>
+1. <strong>Pie/Doughnut Charts:</strong> Show distribution with exact numbers and percentages displayed on each segment. Larger segments mean higher counts.<br><br>
+2. <strong>Bar Charts:</strong> Display comparisons between districts/zones/blocks. Taller bars mean better performance. Numbers are shown on top of each bar for exact values.<br><br>
+3. <strong>Tables:</strong> Provide detailed rankings with gold (1st), silver (2nd), and bronze (3rd) badges. Progress bars visually show percentage contributions.<br><br>
+4. <strong>Statistics Cards:</strong> At the top show key summary numbers like total water bodies, area coverage, ownership split, and investment amounts.<br><br>
+5. <strong>Insight Cards:</strong> At the bottom explain what the data means and provide strategic recommendations for improvement.
+</p>
+</div>
+<div class=highlight-box style=border-left-color:#10b981;background:rgba(16,185,129,0.1)>
+<h3><i class="fas fa-bullseye"></i> Purpose & Benefits</h3>
+<p><strong>This dashboard helps you:</strong></p>
+<p>
+✓ <strong>Instantly understand</strong> the complete fisheries situation across Bihar in seconds<br>
+✓ <strong>Identify top performers</strong> and learn from their success models<br>
+✓ <strong>Spot gaps and opportunities</strong> in underdeveloped regions<br>
+✓ <strong>Make data-driven decisions</strong> for resource allocation and policy planning<br>
+✓ <strong>Track ownership patterns</strong> to understand public-private distribution<br>
+✓ <strong>Monitor financial metrics</strong> like deposits, installments, and recoveries<br>
+✓ <strong>Compare districts and zones</strong> to set realistic targets and benchmarks
+</p>
+</div>
+</div>
+<div class=filter-section>
+<div class=filter-header>
+<h2><i class="fas fa-filter"></i> Advanced Filters - Drill Down into Data</h2>
+<div style=display:flex;gap:.5rem;align-items:center>
+<span style=font-size:.85rem;color:#64748b>Showing: <strong id=filteredCount>18,060</strong> records</span>
+</div>
+</div>
+<div class=filter-grid>
+<div class=filter-group>
+<label><i class="fas fa-map-marked-alt"></i> Zone</label>
+<select id=filterZone>
+<option value>All Zones</option>
+</select>
+</div>
+<div class=filter-group>
+<label><i class="fas fa-city"></i> District</label>
+<select id=filterDistrict>
+<option value>All Districts</option>
+</select>
+</div>
+<div class=filter-group>
+<label><i class="fas fa-map-pin"></i> Block</label>
+<select id=filterBlock>
+<option value>All Blocks</option>
+</select>
+</div>
+<div class=filter-group>
+<label><i class="fas fa-building"></i> Ownership</label>
+<select id=filterOwnership>
+<option value>All Types</option>
+<option value=Government>Government</option>
+<option value=Private>Private</option>
+</select>
+</div>
+</div>
+<div class=filter-actions>
+<button class="btn btn-primary" onclick=applyFilters()>
+<i class="fas fa-search"></i> Apply Filters
+</button>
+<button class="btn btn-secondary" onclick=resetFilters()>
+<i class="fas fa-redo"></i> Reset All
+</button>
+<button class="btn btn-secondary" onclick=exportData()>
+<i class="fas fa-download"></i> Export Data
+</button>
+</div>
+</div>
+<div class=stats-container>
+<div class=stats-grid>
+<div class="stat-card blue">
+<div class=stat-header>
+<div>
+<div class=stat-title>Total Water Bodies</div>
+<div class=stat-value id=statTotalBodies>18,060</div>
+<div class=stat-subtitle>
+Across all Bihar
+<span class=stat-trend><i class="fas fa-arrow-up"></i> Active</span>
+</div>
+</div>
+<div class=stat-icon><i class="fas fa-water"></i></div>
+</div>
+</div>
+<div class="stat-card purple">
+<div class=stat-header>
+<div>
+<div class=stat-title>Total Area Coverage</div>
+<div class=stat-value id=statTotalArea>645,275</div>
+<div class=stat-subtitle>
+Acres of land area
+</div>
+</div>
+<div class=stat-icon><i class="fas fa-ruler-combined"></i></div>
+</div>
+</div>
+<div class="stat-card green">
+<div class=stat-header>
+<div>
+<div class=stat-title>Private Ownership</div>
+<div class=stat-value id=statPrivate>10,781</div>
+<div class=stat-subtitle>
+59.7% of total
+<span class=stat-trend><i class="fas fa-arrow-up"></i> Majority</span>
+</div>
+</div>
+<div class=stat-icon><i class="fas fa-user-tie"></i></div>
+</div>
+</div>
+<div class="stat-card orange">
+<div class=stat-header>
+<div>
+<div class=stat-title>Government Ownership</div>
+<div class=stat-value id=statGovernment>7,279</div>
+<div class=stat-subtitle>
+40.3% of total
+</div>
+</div>
+<div class=stat-icon><i class="fas fa-landmark"></i></div>
+</div>
+</div>
+<div class="stat-card pink">
+<div class=stat-header>
+<div>
+<div class=stat-title>High Productivity</div>
+<div class=stat-value id=statHighProd>1,851</div>
+<div class=stat-subtitle>
+60.8% of classified
+<span class=stat-trend><i class="fas fa-check"></i> Excellent</span>
+</div>
+</div>
+<div class=stat-icon><i class="fas fa-chart-line"></i></div>
+</div>
+</div>
+<div class="stat-card teal">
+<div class=stat-header>
+<div>
+<div class=stat-title>Total Investment</div>
+<div class=stat-value>₹5.35 Cr</div>
+<div class=stat-subtitle>
+Financial recovery data
+</div>
+</div>
+<div class=stat-icon><i class="fas fa-rupee-sign"></i></div>
+</div>
+</div>
+</div>
+</div>
+<div class=charts-section>
+<div class=section-header>
+<h2 class=section-title><i class="fas fa-chart-bar"></i> Comprehensive Data Visualizations</h2>
+</div>
+<div class=charts-grid>
+<div class=chart-card>
+<div class=chart-header>
+<div class=chart-title-section>
+<div class=chart-title>Ownership Distribution</div>
+<div class=chart-subtitle>Government vs Private ownership breakdown with exact counts</div>
+</div>
+<div class=chart-type-switcher>
+<button class="chart-type-btn active" onclick="changeChartType('ownership','doughnut')" title="Doughnut Chart">
+<i class="fas fa-chart-pie"></i>
+</button>
+<button class=chart-type-btn onclick="changeChartType('ownership','pie')" title="Pie Chart">
+<i class="fas fa-chart-pie"></i>
+</button>
+<button class=chart-type-btn onclick="changeChartType('ownership','bar')" title="Bar Chart">
+<i class="fas fa-chart-bar"></i>
+</button>
+</div>
+</div>
+<div class=chart-wrapper>
+<canvas id=ownershipChart></canvas>
+</div>
+</div>
+<div class=chart-card>
+<div class=chart-header>
+<div class=chart-title-section>
+<div class=chart-title>Productivity Classification</div>
+<div class=chart-subtitle>Distribution by productivity levels with percentages</div>
+</div>
+<div class=chart-type-switcher>
+<button class="chart-type-btn active" onclick="changeChartType('productivity','pie')" title="Pie Chart">
+<i class="fas fa-chart-pie"></i>
+</button>
+<button class=chart-type-btn onclick="changeChartType('productivity','doughnut')" title="Doughnut Chart">
+<i class="fas fa-circle-notch"></i>
+</button>
+<button class=chart-type-btn onclick="changeChartType('productivity','bar')" title="Bar Chart">
+<i class="fas fa-chart-bar"></i>
+</button>
+</div>
+</div>
+<div class=chart-wrapper>
+<canvas id=productivityChart></canvas>
+</div>
+</div>
+</div>
+<div class=chart-card>
+<div class=chart-header>
+<div class=chart-title-section>
+<div class=chart-title>Top 10 Districts by Water Bodies Count</div>
+<div class=chart-subtitle>Districts with highest number of fisheries - values displayed on each bar</div>
+</div>
+<div class=chart-type-switcher>
+<button class="chart-type-btn active" onclick="changeChartType('topDistricts','bar')" title="Bar Chart">
+<i class="fas fa-chart-bar"></i>
+</button>
+<button class=chart-type-btn onclick="changeChartType('topDistricts','horizontalBar')" title="Horizontal Bar">
+<i class="fas fa-align-left"></i>
+</button>
+<button class=chart-type-btn onclick="changeChartType('topDistricts','line')" title="Line Chart">
+<i class="fas fa-chart-line"></i>
+</button>
+</div>
+</div>
+<div class="chart-wrapper large">
+<canvas id=topDistrictsChart></canvas>
+</div>
+</div>
+<div class=charts-grid>
+<div class=chart-card>
+<div class=chart-header>
+<div class=chart-title-section>
+<div class=chart-title>Zone-wise Distribution</div>
+<div class=chart-subtitle>Water bodies across all 9 zones with exact counts</div>
+</div>
+<div class=chart-type-switcher>
+<button class="chart-type-btn active" onclick="changeChartType('zone','doughnut')" title="Doughnut Chart">
+<i class="fas fa-circle-notch"></i>
+</button>
+<button class=chart-type-btn onclick="changeChartType('zone','pie')" title="Pie Chart">
+<i class="fas fa-chart-pie"></i>
+</button>
+<button class=chart-type-btn onclick="changeChartType('zone','bar')" title="Bar Chart">
+<i class="fas fa-chart-bar"></i>
+</button>
+</div>
+</div>
+<div class=chart-wrapper>
+<canvas id=zoneChart></canvas>
+</div>
+</div>
+<div class=chart-card>
+<div class=chart-header>
+<div class=chart-title-section>
+<div class=chart-title>Top 10 Blocks Performance</div>
+<div class=chart-subtitle>Leading blocks in fisheries development with counts</div>
+</div>
+<div class=chart-type-switcher>
+<button class="chart-type-btn active" onclick="changeChartType('topBlocks','bar')" title="Horizontal Bar">
+<i class="fas fa-align-left"></i>
+</button>
+<button class=chart-type-btn onclick="changeChartType('topBlocks','barVertical')" title="Vertical Bar">
+<i class="fas fa-chart-bar"></i>
+</button>
+<button class=chart-type-btn onclick="changeChartType('topBlocks','line')" title="Line Chart">
+<i class="fas fa-chart-line"></i>
+</button>
+</div>
+</div>
+<div class=chart-wrapper>
+<canvas id=topBlocksChart></canvas>
+</div>
+</div>
+</div>
+<div class=charts-grid>
+<div class=chart-card>
+<div class=chart-header>
+<div class=chart-title-section>
+<div class=chart-title>Financial Distribution Analysis</div>
+<div class=chart-subtitle>Security deposits, installments, and recovery (in Lakhs)</div>
+</div>
+<div class=chart-type-switcher>
+<button class="chart-type-btn active" onclick="changeChartType('financial','bar')" title="Bar Chart">
+<i class="fas fa-chart-bar"></i>
+</button>
+<button class=chart-type-btn onclick="changeChartType('financial','line')" title="Line Chart">
+<i class="fas fa-chart-line"></i>
+</button>
+<button class=chart-type-btn onclick="changeChartType('financial','radar')" title="Radar Chart">
+<i class="fas fa-chart-area"></i>
+</button>
+</div>
+</div>
+<div class=chart-wrapper>
+<canvas id=financialChart></canvas>
+</div>
+</div>
+<div class=chart-card>
+<div class=chart-header>
+<div class=chart-title-section>
+<div class=chart-title>Area Distribution</div>
+<div class=chart-subtitle>Total land area vs water area coverage (acres)</div>
+</div>
+<div class=chart-type-switcher>
+<button class="chart-type-btn active" onclick="changeChartType('area','bar')" title="Bar Chart">
+<i class="fas fa-chart-bar"></i>
+</button>
+<button class=chart-type-btn onclick="changeChartType('area','line')" title="Line Chart">
+<i class="fas fa-chart-line"></i>
+</button>
+<button class=chart-type-btn onclick="changeChartType('area','pie')" title="Pie Chart">
+<i class="fas fa-chart-pie"></i>
+</button>
+</div>
+</div>
+<div class=chart-wrapper>
+<canvas id=areaChart></canvas>
+</div>
+</div>
+</div>
+<div class=table-card>
+<div class=table-header>
+<h3><i class="fas fa-trophy"></i> Top 15 Districts - Detailed Performance Ranking</h3>
+<p>Comprehensive analysis of leading districts in fisheries development</p>
+</div>
+<div class=table-wrapper>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>District</th>
+<th>Zone</th>
+<th>Count</th>
+<th>Percentage</th>
+<th>Visual Progress</th>
+</tr>
+</thead>
+<tbody id=topDistrictsTable>
+</tbody>
+</table>
+</div>
+</div>
+<div class=table-card>
+<div class=table-header>
+<h3><i class="fas fa-medal"></i> Top 15 Blocks - Performance Ranking</h3>
+<p>Block-level analysis showing highest concentration of water bodies</p>
+</div>
+<div class=table-wrapper>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Block</th>
+<th>District</th>
+<th>Zone</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody id=topBlocksTable>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class=insights-section>
+<div class=section-header>
+<h2 class=section-title><i class="fas fa-lightbulb"></i> Key Insights & Strategic Recommendations</h2>
+</div>
+<div class=insights-grid>
+<div class=insight-card>
+<h3><i class="fas fa-map-marker-alt"></i> Geographic Concentration</h3>
+<ul>
+<li>Madhubani district dominates with 4,415 water bodies (24.4% of total)</li>
+<li>All top 10 blocks are located in Madhubani district</li>
+<li>Top 10 districts account for 65.7% of total water bodies</li>
+<li>Complete coverage across all 9 zones and 38 districts</li>
+<li>428 blocks actively participating in fisheries development</li>
+</ul>
+</div>
+<div class=insight-card style=background:linear-gradient(135deg,#10b981,#059669)>
+<h3><i class="fas fa-users"></i> Ownership Patterns</h3>
+<ul>
+<li>Private sector dominates with 59.7% ownership (10,781 water bodies)</li>
+<li>Government owns 40.3% of water bodies (7,279 units)</li>
+<li>Strong private sector participation indicates market confidence</li>
+<li>Opportunity to enhance public-private partnerships</li>
+<li>Balanced distribution supports sustainable growth</li>
+</ul>
+</div>
+<div class=insight-card style=background:linear-gradient(135deg,#f59e0b,#d97706)>
+<h3><i class="fas fa-chart-pie"></i> Productivity Analysis</h3>
+<ul>
+<li>60.8% of classified water bodies show high productivity</li>
+<li>Only 16.9% of records have productivity classification</li>
+<li>15,013 water bodies lack productivity data (major data gap)</li>
+<li>High performers demonstrate excellent potential</li>
+<li>Need for comprehensive productivity assessment</li>
+</ul>
+</div>
+<div class=insight-card style=background:linear-gradient(135deg,#ec4899,#db2777)>
+<h3><i class="fas fa-rupee-sign"></i> Financial Overview</h3>
+<ul>
+<li>Total financial investment: ₹5.35 Crores</li>
+<li>Annual security deposits: ₹4.11 Crores</li>
+<li>Total recovery: ₹78.70 Lakhs (lower than deposits)</li>
+<li>Recovery rate needs improvement and monitoring</li>
+<li>Many records have incomplete financial data</li>
+</ul>
+</div>
+<div class=insight-card style=background:linear-gradient(135deg,#14b8a6,#0d9488)>
+<h3><i class="fas fa-tasks"></i> Strategic Recommendations</h3>
+<ul>
+<li>Complete productivity classification for 15,013 unclassified bodies</li>
+<li>Study and replicate Madhubani's successful model</li>
+<li>Improve financial data collection and recovery mechanisms</li>
+<li>Focus development on underperforming districts</li>
+<li>Enhance monitoring and reporting systems statewide</li>
+</ul>
+</div>
+<div class=insight-card style=background:linear-gradient(135deg,#6366f1,#4f46e5)>
+<h3><i class="fas fa-bullseye"></i> Growth Opportunities</h3>
+<ul>
+<li>645,275 acres of total area available for optimization</li>
+<li>Potential to increase high-productivity classifications</li>
+<li>Expand successful models to low-performing regions</li>
+<li>Strengthen private sector engagement in target areas</li>
+<li>Implement data-driven decision making across all zones</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<script>const dashboardData={"totalRecords":18060,"zones":["Bhagalpur","Darbhanga","Kosi","Magadh","Munger","Patna","Purnea","Saran","Tirhut"],"districts":["Araria","Arwal","Aurangabad","Banka","Begusarai","Bhagalpur","Bhojpur","Buxar","Darbhanga","East Champaran","Gaya","Gopalganj","Jamui","Jehanabad","Kaimur","Katihar","Khagaria","Kishanganj","Lakhisarai","Madhepura","Madhubani","Munger","Muzaffarpur","Nalanda","Nawada","Patna","Purnea","Rohtas","Saharsa","Samastipur","Saran","Sheikhpura","Sheohar","Sitamarhi","Siwan","Supaul","Vaishali","West Champaran"],"zoneData":[{"zone":"Darbhanga","count":5922},{"zone":"Tirhut","count":2447},{"zone":"Saran","count":2081},{"zone":"Patna","count":1969},{"zone":"Bhagalpur","count":1657},{"zone":"Magadh","count":1315},{"zone":"Purnea","count":1071},{"zone":"Munger","count":962},{"zone":"Kosi","count":636}],"districtData":[{"district":"Madhubani","zone":"Darbhanga","count":4415},{"district":"East Champaran","zone":"Tirhut","count":1136},{"district":"Saran","zone":"Saran","count":990},{"district":"Samastipur","zone":"Darbhanga","count":911},{"district":"Gopalganj","zone":"Saran","count":863},{"district":"Banka","zone":"Munger","count":839},{"district":"Bhagalpur","zone":"Bhagalpur","count":818},{"district":"Muzaffarpur","zone":"Tirhut","count":688},{"district":"Rohtas","zone":"Patna","count":609},{"district":"Darbhanga","zone":"Darbhanga","count":596},{"district":"Vaishali","zone":"Tirhut","count":571},{"district":"Begusarai","zone":"Munger","count":545},{"district":"Katihar","zone":"Purnea","count":518},{"district":"Nalanda","zone":"Patna","count":502},{"district":"Supaul","zone":"Kosi","count":476}],"blockData":[{"block":"Benipatti","district":"Madhubani","zone":"Darbhanga","count":520},{"block":"Janjharpur","district":"Madhubani","zone":"Darbhanga","count":345},{"block":"Harlakhi","district":"Madhubani","zone":"Darbhanga","count":293},{"block":"Bisfi","district":"Madhubani","zone":"Darbhanga","count":280},{"block":"Babubarhi","district":"Madhubani","zone":"Darbhanga","count":264},{"block":"Phulparas","district":"Madhubani","zone":"Darbhanga","count":264},{"block":"Rahika","district":"Madhubani","zone":"Darbhanga","count":253},{"block":"Ghoghardiha","district":"Madhubani","zone":"Darbhanga","count":241},{"block":"Ladaniya","district":"Madhubani","zone":"Darbhanga","count":229},{"block":"Khatouna","district":"Madhubani","zone":"Darbhanga","count":220},{"block":"Basopatti","district":"Madhubani","zone":"Darbhanga","count":210},{"block":"Jaynagar","district":"Madhubani","zone":"Darbhanga","count":197},{"block":"Kateya","district":"Saran","zone":"Saran","count":186},{"block":"Revelganj","district":"Saran","zone":"Saran","count":160},{"block":"Pandaul","district":"Madhubani","zone":"Darbhanga","count":151}]};Chart.defaults.font.family="'Inter', sans-serif";Chart.defaults.color='#64748b';Chart.defaults.plugins.legend.labels.usePointStyle=true;Chart.defaults.plugins.legend.labels.padding=15;let allCharts={};document.addEventListener('DOMContentLoaded',function(){setTimeout(()=>{initializeDashboard();document.getElementById('loadingOverlay').classList.add('hidden');},1000);});function initializeDashboard(){populateFilters();createAllCharts();populateTables();}
+function populateFilters(){const zoneSelect=document.getElementById('filterZone');dashboardData.zones.forEach(zone=>{const option=document.createElement('option');option.value=zone;option.textContent=zone;zoneSelect.appendChild(option);});const districtSelect=document.getElementById('filterDistrict');dashboardData.districts.forEach(district=>{const option=document.createElement('option');option.value=district;option.textContent=district;districtSelect.appendChild(option);});const blockSelect=document.getElementById('filterBlock');const blocks=[...new Set(dashboardData.blockData.map(b=>b.block))];blocks.forEach(block=>{const option=document.createElement('option');option.value=block;option.textContent=block;blockSelect.appendChild(option);});}
+function createAllCharts(){createOwnershipChart();createProductivityChart();createTopDistrictsChart();createZoneChart();createTopBlocksChart();createFinancialChart();createAreaChart();}
+function createOwnershipChart(){const ctx=document.getElementById('ownershipChart').getContext('2d');if(allCharts.ownership)allCharts.ownership.destroy();allCharts.ownership=new Chart(ctx,{type:'doughnut',data:{labels:['Private Ownership','Government Ownership'],datasets:[{data:[10781,7279],backgroundColor:['#3b82f6','#10b981'],borderWidth:0,hoverOffset:20}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{padding:20,font:{size:13,weight:'600'}}},datalabels:{color:'#fff',font:{size:16,weight:'bold'},formatter:(value,ctx)=>{const total=ctx.dataset.data.reduce((a,b)=>a+b,0);const percentage=((value/total)*100).toFixed(1);return value.toLocaleString()+'\n('+percentage+'%)';}}}},plugins:[ChartDataLabels]});}
+function createProductivityChart(chartType='pie'){const ctx=document.getElementById('productivityChart').getContext('2d');if(allCharts.productivity)allCharts.productivity.destroy();const isPieOrDoughnut=(chartType==='pie'||chartType==='doughnut');allCharts.productivity=new Chart(ctx,{type:chartType,data:{labels:['High Productivity','Low Productivity','Medium Productivity','Not Specified'],datasets:[{label:'Water Bodies',data:[1851,877,319,15013],backgroundColor:['#10b981','#ef4444','#f59e0b','#94a3b8'],borderWidth:0,hoverOffset:isPieOrDoughnut?15:0,borderRadius:!isPieOrDoughnut?8:0}]},options:{responsive:true,maintainAspectRatio:false,layout:{padding:isPieOrDoughnut?20:0},scales:!isPieOrDoughnut?{y:{beginAtZero:true,ticks:{font:{size:11,weight:'600'}}},x:{ticks:{font:{size:10,weight:'600'}}}}:{},plugins:{legend:{position:'bottom',labels:{padding:15,font:{size:11,weight:'600'},boxWidth:15}},datalabels:{color:isPieOrDoughnut?'#fff':'#1e293b',font:{size:isPieOrDoughnut?11:12,weight:'bold'},anchor:isPieOrDoughnut?'center':'end',align:isPieOrDoughnut?'center':'top',offset:4,formatter:(value,ctx)=>{if(isPieOrDoughnut&&value<1000)return'';const total=ctx.dataset.data.reduce((a,b)=>a+b,0);const percentage=((value/total)*100).toFixed(1);if(isPieOrDoughnut){return percentage>10?`${value.toLocaleString()}\n(${percentage}%)`:'';}
+return value.toLocaleString();}}}},plugins:[ChartDataLabels]});}
+function createTopDistrictsChart(){const ctx=document.getElementById('topDistrictsChart').getContext('2d');if(allCharts.topDistricts)allCharts.topDistricts.destroy();const topDistricts=dashboardData.districtData.slice(0,10);const labels=topDistricts.map(d=>d.district);const data=topDistricts.map(d=>d.count);allCharts.topDistricts=new Chart(ctx,{type:'bar',data:{labels:labels,datasets:[{label:'Number of Water Bodies',data:data,backgroundColor:['#fbbf24','#94a3b8','#cd7f32','#3b82f6','#8b5cf6','#10b981','#f59e0b','#ec4899','#14b8a6','#6366f1'],borderRadius:8,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{font:{size:12,weight:'600'},callback:(value)=>value.toLocaleString()}},x:{grid:{display:false},ticks:{font:{size:12,weight:'600'}}}},plugins:{legend:{display:false},datalabels:{anchor:'end',align:'top',color:'#1e293b',font:{size:13,weight:'bold'},formatter:(value)=>value.toLocaleString()}}},plugins:[ChartDataLabels]});}
+function createZoneChart(){const ctx=document.getElementById('zoneChart').getContext('2d');if(allCharts.zone)allCharts.zone.destroy();const labels=dashboardData.zoneData.map(z=>z.zone);const data=dashboardData.zoneData.map(z=>z.count);allCharts.zone=new Chart(ctx,{type:'doughnut',data:{labels:labels,datasets:[{data:data,backgroundColor:['#3b82f6','#8b5cf6','#10b981','#f59e0b','#ec4899','#14b8a6','#6366f1','#f97316','#06b6d4'],borderWidth:0,hoverOffset:15}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{padding:15,font:{size:12,weight:'600'}}},datalabels:{color:'#fff',font:{size:12,weight:'bold'},formatter:(value)=>value.toLocaleString()}}},plugins:[ChartDataLabels]});}
+function createTopBlocksChart(){const ctx=document.getElementById('topBlocksChart').getContext('2d');if(allCharts.topBlocks)allCharts.topBlocks.destroy();const topBlocks=dashboardData.blockData.slice(0,10);const labels=topBlocks.map(b=>b.block);const data=topBlocks.map(b=>b.count);allCharts.topBlocks=new Chart(ctx,{type:'bar',data:{labels:labels,datasets:[{label:'Water Bodies Count',data:data,backgroundColor:'rgba(139, 92, 246, 0.8)',borderColor:'#8b5cf6',borderWidth:2,borderRadius:8}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,scales:{x:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{font:{size:11,weight:'600'}}},y:{grid:{display:false},ticks:{font:{size:11,weight:'600'}}}},plugins:{legend:{display:false},datalabels:{anchor:'end',align:'right',color:'#1e293b',font:{size:12,weight:'bold'},formatter:(value)=>value.toLocaleString()}}},plugins:[ChartDataLabels]});}
+function createFinancialChart(){const ctx=document.getElementById('financialChart').getContext('2d');if(allCharts.financial)allCharts.financial.destroy();allCharts.financial=new Chart(ctx,{type:'bar',data:{labels:['Security Deposit','First Installment','Second Installment','Total Recovery'],datasets:[{label:'Amount (in Lakhs)',data:[411,37.29,7.78,78.70],backgroundColor:['#3b82f6','#10b981','#f59e0b','#8b5cf6'],borderRadius:8,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{font:{size:12,weight:'600'},callback:(value)=>'₹'+value}},x:{grid:{display:false},ticks:{font:{size:11,weight:'600'}}}},plugins:{legend:{display:false},datalabels:{anchor:'end',align:'top',color:'#1e293b',font:{size:13,weight:'bold'},formatter:(value)=>'₹'+value+'L'}}},plugins:[ChartDataLabels]});}
+function createAreaChart(){const ctx=document.getElementById('areaChart').getContext('2d');if(allCharts.area)allCharts.area.destroy();allCharts.area=new Chart(ctx,{type:'bar',data:{labels:['Total Land Area','Water Area Coverage'],datasets:[{label:'Area in Acres',data:[645275,193949702],backgroundColor:['#14b8a6','#3b82f6'],borderRadius:8,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{font:{size:12,weight:'600'},callback:(value)=>value.toLocaleString()}},x:{grid:{display:false},ticks:{font:{size:11,weight:'600'}}}},plugins:{legend:{display:false},datalabels:{anchor:'end',align:'top',color:'#1e293b',font:{size:12,weight:'bold'},formatter:(value)=>value.toLocaleString()}}},plugins:[ChartDataLabels]});}
+function populateTables(){const districtsTable=document.getElementById('topDistrictsTable');districtsTable.innerHTML='';const topDistricts=dashboardData.districtData.slice(0,15);topDistricts.forEach((district,index)=>{const percentage=((district.count/dashboardData.totalRecords)*100).toFixed(1);const rankClass=index===0?'rank-1':index===1?'rank-2':index===2?'rank-3':'rank-other';const row=`<tr><td><span class="rank-badge ${rankClass}">${index+1}</span></td><td><strong>${district.district}</strong></td><td>${district.zone}</td><td><strong>${district.count.toLocaleString()}</strong></td><td>${percentage}%</td><td><div class="progress-bar-container"><div class="progress-bar-fill"style="width: ${percentage}%"></div></div></td></tr>`;districtsTable.innerHTML+=row;});const blocksTable=document.getElementById('topBlocksTable');blocksTable.innerHTML='';const topBlocks=dashboardData.blockData.slice(0,15);topBlocks.forEach((block,index)=>{const rankClass=index===0?'rank-1':index===1?'rank-2':index===2?'rank-3':'rank-other';const row=`<tr><td><span class="rank-badge ${rankClass}">${index+1}</span></td><td><strong>${block.block}</strong></td><td>${block.district}</td><td>${block.zone}</td><td><strong>${block.count.toLocaleString()}</strong></td></tr>`;blocksTable.innerHTML+=row;});}
+function applyFilters(){alert('Filters applied! This is a demonstration version with embedded data. In full version, this would filter the 18,060 records dynamically.');}
+function resetFilters(){document.getElementById('filterZone').value='';document.getElementById('filterDistrict').value='';document.getElementById('filterBlock').value='';document.getElementById('filterOwnership').value='';document.getElementById('filteredCount').textContent='18,060';}
+function exportData(){alert('Export feature! This would download the filtered data as JSON or CSV file.');}
+Number.prototype.toLocaleString=function(){return this.toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");};function changeChartType(chartName,newType){const parentCard=event.target.closest('.chart-card');const buttons=parentCard.querySelectorAll('.chart-type-btn');buttons.forEach(btn=>btn.classList.remove('active'));event.target.closest('.chart-type-btn').classList.add('active');switch(chartName){case'ownership':createOwnershipChart(newType);break;case'productivity':createProductivityChart(newType);break;case'topDistricts':if(newType==='horizontalBar'){createTopDistrictsChart('bar',true);}else{createTopDistrictsChart(newType,false);}
+break;case'zone':createZoneChart(newType);break;case'topBlocks':if(newType==='bar'){createTopBlocksChart('bar',true);}else if(newType==='barVertical'){createTopBlocksChart('bar',false);}else{createTopBlocksChart(newType,true);}
+break;case'financial':createFinancialChart(newType);break;case'area':createAreaChart(newType);break;}}
+function createOwnershipChart(chartType='doughnut'){const ctx=document.getElementById('ownershipChart').getContext('2d');if(allCharts.ownership)allCharts.ownership.destroy();const isPieOrDoughnut=(chartType==='pie'||chartType==='doughnut');allCharts.ownership=new Chart(ctx,{type:chartType,data:{labels:['Private Ownership','Government Ownership'],datasets:[{label:'Count',data:[10781,7279],backgroundColor:['#3b82f6','#10b981'],borderWidth:0,hoverOffset:isPieOrDoughnut?20:0,borderRadius:!isPieOrDoughnut?8:0}]},options:{responsive:true,maintainAspectRatio:false,layout:{padding:isPieOrDoughnut?20:0},scales:!isPieOrDoughnut?{y:{beginAtZero:true,ticks:{font:{size:12,weight:'600'}}},x:{ticks:{font:{size:12,weight:'600'}}}}:{},plugins:{legend:{position:'bottom',labels:{padding:20,font:{size:13,weight:'600'}}},datalabels:{color:'#fff',font:{size:16,weight:'bold'},formatter:(value,ctx)=>{const total=ctx.dataset.data.reduce((a,b)=>a+b,0);const percentage=((value/total)*100).toFixed(1);return value.toLocaleString()+'\n('+percentage+'%)';}}}},plugins:[ChartDataLabels]});}
+function createTopDistrictsChart(chartType='bar',horizontal=false){const ctx=document.getElementById('topDistrictsChart').getContext('2d');if(allCharts.topDistricts)allCharts.topDistricts.destroy();const topDistricts=dashboardData.districtData.slice(0,10);const labels=topDistricts.map(d=>d.district);const data=topDistricts.map(d=>d.count);allCharts.topDistricts=new Chart(ctx,{type:chartType==='line'?'line':'bar',data:{labels:labels,datasets:[{label:'Number of Water Bodies',data:data,backgroundColor:chartType==='line'?'rgba(59, 130, 246, 0.1)':['#fbbf24','#94a3b8','#cd7f32','#3b82f6','#8b5cf6','#10b981','#f59e0b','#ec4899','#14b8a6','#6366f1'],borderColor:chartType==='line'?'#3b82f6':undefined,borderWidth:chartType==='line'?3:0,borderRadius:chartType!=='line'?8:0,fill:chartType==='line',tension:0.4}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:horizontal?'y':'x',scales:{y:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{font:{size:12,weight:'600'},callback:(value)=>value.toLocaleString()}},x:{grid:{display:false},ticks:{font:{size:12,weight:'600'}}}},plugins:{legend:{display:false},datalabels:{anchor:'end',align:'top',color:'#1e293b',font:{size:13,weight:'bold'},formatter:(value)=>value.toLocaleString()}}},plugins:[ChartDataLabels]});}
+function createZoneChart(chartType='doughnut'){const ctx=document.getElementById('zoneChart').getContext('2d');if(allCharts.zone)allCharts.zone.destroy();const labels=dashboardData.zoneData.map(z=>z.zone);const data=dashboardData.zoneData.map(z=>z.count);const isPieOrDoughnut=(chartType==='pie'||chartType==='doughnut');allCharts.zone=new Chart(ctx,{type:chartType,data:{labels:labels,datasets:[{label:'Count',data:data,backgroundColor:['#3b82f6','#8b5cf6','#10b981','#f59e0b','#ec4899','#14b8a6','#6366f1','#f97316','#06b6d4'],borderWidth:0,hoverOffset:isPieOrDoughnut?15:0,borderRadius:!isPieOrDoughnut?8:0}]},options:{responsive:true,maintainAspectRatio:false,layout:{padding:isPieOrDoughnut?10:0},scales:!isPieOrDoughnut?{y:{beginAtZero:true,ticks:{font:{size:11,weight:'600'}}},x:{ticks:{font:{size:10,weight:'600'}}}}:{},plugins:{legend:{position:isPieOrDoughnut?'right':'bottom',labels:{padding:12,font:{size:11,weight:'600'},boxWidth:12}},datalabels:{color:isPieOrDoughnut?'#fff':'#1e293b',font:{size:11,weight:'bold'},anchor:isPieOrDoughnut?'center':'end',align:isPieOrDoughnut?'center':'top',formatter:(value)=>value.toLocaleString()}}},plugins:[ChartDataLabels]});}
+function createTopBlocksChart(chartType='bar',horizontal=true){const ctx=document.getElementById('topBlocksChart').getContext('2d');if(allCharts.topBlocks)allCharts.topBlocks.destroy();const topBlocks=dashboardData.blockData.slice(0,10);const labels=topBlocks.map(b=>b.block);const data=topBlocks.map(b=>b.count);allCharts.topBlocks=new Chart(ctx,{type:chartType==='line'?'line':'bar',data:{labels:labels,datasets:[{label:'Water Bodies Count',data:data,backgroundColor:chartType==='line'?'rgba(139, 92, 246, 0.1)':'rgba(139, 92, 246, 0.8)',borderColor:'#8b5cf6',borderWidth:chartType==='line'?3:2,borderRadius:chartType!=='line'?8:0,fill:chartType==='line',tension:0.4}]},options:{indexAxis:horizontal?'y':'x',responsive:true,maintainAspectRatio:false,scales:{x:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{font:{size:11,weight:'600'}}},y:{grid:{display:false},ticks:{font:{size:11,weight:'600'}}}},plugins:{legend:{display:false},datalabels:{anchor:'end',align:horizontal?'right':'top',color:'#1e293b',font:{size:12,weight:'bold'},formatter:(value)=>value.toLocaleString()}}},plugins:[ChartDataLabels]});}
+function createFinancialChart(chartType='bar'){const ctx=document.getElementById('financialChart').getContext('2d');if(allCharts.financial)allCharts.financial.destroy();allCharts.financial=new Chart(ctx,{type:chartType,data:{labels:['Security Deposit','First Installment','Second Installment','Total Recovery'],datasets:[{label:'Amount (in Lakhs)',data:[411,37.29,7.78,78.70],backgroundColor:chartType==='line'?'rgba(59, 130, 246, 0.1)':['#3b82f6','#10b981','#f59e0b','#8b5cf6'],borderColor:chartType==='line'?'#3b82f6':undefined,borderWidth:chartType==='line'?3:0,borderRadius:chartType==='bar'?8:0,fill:chartType==='line',tension:0.4}]},options:{responsive:true,maintainAspectRatio:false,scales:chartType!=='radar'?{y:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{font:{size:12,weight:'600'},callback:(value)=>'₹'+value}},x:{grid:{display:false},ticks:{font:{size:11,weight:'600'}}}}:{},plugins:{legend:{display:false},datalabels:{anchor:'end',align:'top',color:'#1e293b',font:{size:13,weight:'bold'},formatter:(value)=>'₹'+value+'L'}}},plugins:[ChartDataLabels]});}
+function createAreaChart(chartType='bar'){const ctx=document.getElementById('areaChart').getContext('2d');if(allCharts.area)allCharts.area.destroy();const isPieOrDoughnut=(chartType==='pie'||chartType==='doughnut');allCharts.area=new Chart(ctx,{type:chartType,data:{labels:['Total Land Area','Water Area Coverage'],datasets:[{label:'Area in Acres',data:[645275,193949702],backgroundColor:chartType==='line'?'rgba(20, 184, 166, 0.1)':['#14b8a6','#3b82f6'],borderColor:chartType==='line'?'#14b8a6':undefined,borderWidth:chartType==='line'?3:0,borderRadius:chartType==='bar'?8:0,fill:chartType==='line',tension:0.4}]},options:{responsive:true,maintainAspectRatio:false,layout:{padding:isPieOrDoughnut?20:0},scales:!isPieOrDoughnut?{y:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{font:{size:12,weight:'600'},callback:(value)=>value.toLocaleString()}},x:{grid:{display:false},ticks:{font:{size:11,weight:'600'}}}}:{},plugins:{legend:{display:false},datalabels:{anchor:isPieOrDoughnut?'center':'end',align:isPieOrDoughnut?'center':'top',color:isPieOrDoughnut?'#fff':'#1e293b',font:{size:isPieOrDoughnut?11:12,weight:'bold'},formatter:(value)=>value.toLocaleString()}}},plugins:[ChartDataLabels]});}</script>
+</body>
+</html>
